@@ -11,6 +11,16 @@ metadata:
 
 Production application security engineering covering constant-time HMAC webhook verification with replay windows, nonce-based Content Security Policy headers, SSRF outbound egress allowlisting, and fail-closed validation.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-security.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/security/scripts/check-security.mjs --json || node "$HOME/.agents/skills/security/scripts/check-security.mjs" --json || node "%USERPROFILE%/.agents/skills/security/scripts/check-security.mjs" --json || node .claude/skills/security/scripts/check-security.mjs --json || node .cursor/skills/security/scripts/check-security.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/security/scripts/check-security.mjs`, `.claude/skills/security/scripts/check-security.mjs`, `.cursor/skills/security/scripts/check-security.mjs` and global `-g` installs at `~/.agents/skills/security/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Eliminating SQL, command, and template injection via parameterized queries and strict schema boundaries
 - Auditing API endpoints for Broken Object Level Authorization (BOLA/IDOR) and mass-assignment vulnerabilities
 - Redacting credentials, tokens, and PII from structured logs, error responses, and distributed traces
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-security.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/security/scripts/check-security.mjs --json || node .claude/skills/security/scripts/check-security.mjs --json || node .cursor/skills/security/scripts/check-security.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/security/scripts/check-security.mjs`, `.claude/skills/security/scripts/check-security.mjs`, or `.cursor/skills/security/scripts/check-security.mjs`.)*
 
 ## Architecture & Implementation Rules
 
