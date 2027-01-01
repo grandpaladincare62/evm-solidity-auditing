@@ -4,6 +4,7 @@
 // Repository Baseline Suite: grandpaladincare62/evm-solidity-auditing (edition 61ccf11afd21)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "crypto";
 const SKILL_TITLE = "Crypto";

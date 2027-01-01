@@ -4,6 +4,7 @@
 // Repository Baseline Suite: grandpaladincare62/evm-solidity-auditing (edition c85b1722f188)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "docs";
 const SKILL_TITLE = "Docs";
