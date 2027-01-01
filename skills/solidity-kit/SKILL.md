@@ -4,7 +4,7 @@ description: "Production EVM smart contract engineering kit targeting Solidity `
 license: MIT
 metadata:
   category: "Smart Contracts & EVM Security"
-  version: "1.8.4"
+  version: "2.4.0"
 ---
 
 # Solidity Kit
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Guarding external ERC-20 tokens transfers with OpenZeppelin `SafeERC20` and EIP-1153 `ReentrancyGuardTransient`
 - Replacing expensive revert strings with typed custom errors and two-step ownership handoff (`Ownable2Step`)
 - Eliminating fee-on-transfer accounting mismatches and zero-address fund locks in EVM settlement contracts
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-solidity-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json || node .claude/skills/solidity-kit/scripts/check-solidity-kit.mjs --json || node .cursor/skills/solidity-kit/scripts/check-solidity-kit.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/solidity-kit/scripts/check-solidity-kit.mjs`, `.claude/skills/solidity-kit/scripts/check-solidity-kit.mjs`, or `.cursor/skills/solidity-kit/scripts/check-solidity-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 
