@@ -1,0 +1,13 @@
+{
+  "name": "@grandpaladincare62/evm-solidity-auditing",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (solidity, solidity-kit, defi, web3, crypto).",
+  "scripts": {
+    "postinstall": "node skills/solidity/scripts/check-solidity.mjs --json",
+    "prepare": "node skills/solidity/scripts/check-solidity.mjs --json",
+    "check": "node skills/solidity/scripts/check-solidity.mjs --json",
+    "test": "node skills/solidity/scripts/check-solidity.mjs --json"
+  }
+}
