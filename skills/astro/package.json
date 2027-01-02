@@ -8,5 +8,8 @@
     "check": "node scripts/check-astro.mjs --json",
     "check:strict": "node scripts/check-astro.mjs --strict",
     "check:schema": "node scripts/check-astro.mjs --schema"
+  },
+  "dependencies": {
+    "minimist": "^1.2.8"
   }
 }
