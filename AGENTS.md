@@ -1,8 +1,8 @@
-# Evm Solidity Auditing — Agent & Contributor Guide
+# Seo Copywriting Growth Skills — Agent & Contributor Guide
 
 ## Overview
 
-This repository provides 10 domain-specific Agent Skills (`solidity`, `solidity-kit`, `defi`, `web3`, `crypto`, `security`, `markdown`, `docs`, `email`, `stripe`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 8 domain-specific Agent Skills (`seo`, `copywriting`, `marketing`, `landing-page`, `analytics`, `stripe`, `resend`, `astro`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 
@@ -16,11 +16,11 @@ This repository provides 10 domain-specific Agent Skills (`solidity`, `solidity-
 Before editing or reviewing code in a workspace where these skills are installed, run the bundled diagnostic inspector to capture the current workspace baseline:
 
 ```console
-node .agents/skills/solidity/scripts/check-solidity.mjs --json
+node .agents/skills/seo/scripts/check-seo.mjs --json
 ```
 
 When working directly inside this repository clone, run:
 
 ```console
-node skills/solidity/scripts/check-solidity.mjs --json
+node skills/seo/scripts/check-seo.mjs --json
 ```
