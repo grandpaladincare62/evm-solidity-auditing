@@ -47,7 +47,7 @@ Apply this skill when working on tasks involving:
 ### 2. Strict Browser Security Headers & SSRF Egress Allowlisting
 - Emit a per-response nonce-based `Content-Security-Policy` starting from `default-src 'none'`, `script-src 'nonce-<nonce>' 'strict-dynamic'`, `object-src 'none'`, `base-uri 'none'`, and `frame-ancestors 'none'`.
 - Ship `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Cross-Origin-Opener-Policy: same-origin` on every HTML/API response.
-- Validate all user-influenced outbound URLs against an explicit `https:` scheme rule, zero embedded URL credentials (`username`/`passwords`), an exact hostname allowlist, and post-DNS IP range checks blocking loopback, private RFC-1918, and cloud link-local metadata ranges.
+- Validate all user-influenced outbound URLs against an explicit `https:` scheme rule, zero embedded URL credentials (`username`/`password`), an exact hostname allowlist, and post-DNS IP range checks blocking loopback, private RFC-1918, and cloud link-local metadata ranges.
 - Disable automatic HTTP redirect following on SSRF-sensitive fetchers (or re-validate every `Location` hop against the same hostname and resolved-IP policy) and cap response body bytes and timeouts.
 
 ### 3. Reference Pattern (`src/security/requestHardening.ts`)
@@ -80,12 +80,12 @@ export function buildSecurityHeaders(nonce: string): Record<string, string> {
 
 export function verifySignedWebhook(
   rawBody: Buffer, timestampHeader: string, signatureHex: string,
-  secrets: string, nowEpochSec: number = Math.floor(Date.now() / 1000),
+  secret: string, nowEpochSec: number = Math.floor(Date.now() / 1000),
 ): boolean {
-  if (!secrets || !/^\d{10}$/.test(timestampHeader) || !/^[0-9a-f]{64}$/i.test(signatureHex)) return false;
+  if (!secret || !/^\d{10}$/.test(timestampHeader) || !/^[0-9a-f]{64}$/i.test(signatureHex)) return false;
   const ts = Number.parseInt(timestampHeader, 10);
   if (Math.abs(nowEpochSec - ts) > MAX_TIMESTAMP_SKEW_SEC) return false;
-  const expected = createHmac('sha256', secrets).update(`${timestampHeader}.`).update(rawBody).digest();
+  const expected = createHmac('sha256', secret).update(`${timestampHeader}.`).update(rawBody).digest();
   const provided = Buffer.from(signatureHex, 'hex');
   return expected.length === provided.length && timingSafeEqual(expected, provided);
 }
@@ -108,7 +108,7 @@ export function assertSafeOutboundUrl(
 ): URL {
   const parsed = new URL(rawUrl);
   if (parsed.protocol !== 'https:') throw new Error('Outbound URL must use https');
-  if (parsed.username || parsed.passwords) throw new Error('Credentials in outbound URL are forbidden');
+  if (parsed.username || parsed.password) throw new Error('Credentials in outbound URL are forbidden');
   const host = parsed.hostname.toLowerCase();
   if (isPrivateOrLoopbackIp(host) || BLOCKED_HOST_SUFFIXES.some((s) => host.endsWith(s))) {
     throw new Error('Blocked internal, loopback, or private IPv4/IPv6 host');

@@ -30,16 +30,16 @@ node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json
 Apply this skill when working on tasks involving:
 
 - Writing audited-grade Solidity `0.8.28` escrow and treasury contracts following strict Checks-Effects-Interactions
-- Guarding external ERC-20 tokens transfers with OpenZeppelin `SafeERC20` and EIP-1153 `ReentrancyGuardTransient`
+- Guarding external ERC-20 token transfers with OpenZeppelin `SafeERC20` and EIP-1153 `ReentrancyGuardTransient`
 - Replacing expensive revert strings with typed custom errors and two-step ownership handoff (`Ownable2Step`)
 - Eliminating fee-on-transfer accounting mismatches and zero-address fund locks in EVM settlement contracts
 
 ## Architecture & Implementation Rules
 
 ### 1. Strict CEI Ordering, Transient Reentrancy & SafeERC20 Accounting
-- Pin exact compiler pragmas (`pragma solidity 0.8.28;`) and enforce Checks-Effects-Interactions on every state-mutating external function: validate preconditions, commit storage transitions, and only then invoke external tokens calls.
+- Pin exact compiler pragmas (`pragma solidity 0.8.28;`) and enforce Checks-Effects-Interactions on every state-mutating external function: validate preconditions, commit storage transitions, and only then invoke external token calls.
 - Wrap all ERC-20 transfers with OpenZeppelin `SafeERC20` (`safeTransfer`, `safeTransferFrom`) and guard settlement entrypoints with `ReentrancyGuardTransient` (EIP-1153) to prevent cross-function and read-only reentrancy.
-- Measure actual net balance delta (`balanceAfter - balanceBefore`) on tokens deposits if non-standard or fee-on-transfer ERC-20 tokens can ever be configured.
+- Measure actual net balance delta (`balanceAfter - balanceBefore`) on token deposits if non-standard or fee-on-transfer ERC-20 tokens can ever be configured.
 
 ### 2. Gas-Efficient Custom Errors, Two-Step Admin & Invariant Fuzzing
 - Use typed Solidity custom errors (`error InvalidDealState(uint256 dealId)`) instead of string `require` messages to cut deployment bytecode size and runtime revert gas.
@@ -52,8 +52,8 @@ Apply this skill when working on tasks involving:
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
-import {IERC20} from "@openzeppelin/contracts/tokens/ERC20/IERC20.sol";
-import {SafeERC20} from "@openzeppelin/contracts/tokens/ERC20/utils/SafeERC20.sol";
+import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step.sol";
 import {ReentrancyGuardTransient} from "@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol";
