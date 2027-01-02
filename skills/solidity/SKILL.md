@@ -4,7 +4,7 @@ description: "Production Solidity 0.8.28 smart-contract engineering enforcing Ch
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Solidity
