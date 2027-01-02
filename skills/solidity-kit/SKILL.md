@@ -1,6 +1,6 @@
 ---
 name: solidity-kit
-description: "Production EVM smart contract engineering kit targeting Solidity `0.8.28` with `SafeERC20`, EIP-1153 `ReentrancyGuardTransient`, `Ownable2Step`, strict Checks-Effects-Interactions, and custom errors."
+description: "Production EVM smart contract engineering kit targeting Solidity `0.8.28` with `SafeERC20`, EIP-1153 `ReentrancyGuardTransient`, `Ownable2Step`, strict Checks-Effects-Interactions, and custom errors (run `node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Smart Contracts & EVM Security"

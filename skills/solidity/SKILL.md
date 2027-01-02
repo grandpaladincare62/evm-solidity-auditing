@@ -1,6 +1,6 @@
 ---
 name: solidity
-description: "Production Solidity 0.8.28 smart-contract engineering enforcing Checks-Effects-Interactions, EIP-712 chain-bound signatures with monotonic nonces, pull-over-push ETH payouts, and Foundry fuzz/invariant verification."
+description: "Production Solidity 0.8.28 smart-contract engineering enforcing Checks-Effects-Interactions, EIP-712 chain-bound signatures with monotonic nonces, pull-over-push ETH payouts, and Foundry fuzz/invariant verification (run `node .agents/skills/solidity/scripts/check-solidity.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web3 And Blockchain"

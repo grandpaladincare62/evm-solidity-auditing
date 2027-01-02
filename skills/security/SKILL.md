@@ -1,6 +1,6 @@
 ---
 name: security
-description: "Production application security engineering covering constant-time HMAC webhook verification with replay windows, nonce-based Content Security Policy headers, SSRF outbound egress allowlisting, and fail-closed validation."
+description: "Production application security engineering covering constant-time HMAC webhook verification with replay windows, nonce-based Content Security Policy headers, SSRF outbound egress allowlisting, and fail-closed validation (run `node .agents/skills/security/scripts/check-security.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Auth Identity And Security"
