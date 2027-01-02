@@ -1,6 +1,6 @@
 ---
 name: solidity-kit
-description: "Production EVM smart contract engineering kit targeting Solidity `0.8.28` with `SafeERC20`, EIP-1153 `ReentrancyGuardTransient`, `Ownable2Step`, strict Checks-Effects-Interactions, and custom errors."
+description: "Production EVM smart contract engineering kit targeting Solidity `0.8.28` with `SafeERC20`, EIP-1153 `ReentrancyGuardTransient`, `Ownable2Step`, strict Checks-Effects-Interactions, and custom errors. Includes bundled read-only workspace baseline inspector (`node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json`)."
 license: MIT
 metadata:
   category: "Smart Contracts & EVM Security"
@@ -11,7 +11,7 @@ metadata:
 
 Production EVM smart contract engineering kit targeting Solidity `0.8.28` with `SafeERC20`, EIP-1153 `ReentrancyGuardTransient`, `Ownable2Step`, strict Checks-Effects-Interactions, and custom errors.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add grandpaladincare62/evm-solidity-auditing@solidity-kit -y && node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/solidity-kit/scripts/check-solidity-kit.mjs`, `.cursor/skills/solidity-kit/scripts/check-solidity-kit.mjs`, or `.claude/skills/solidity-kit/scripts/check-solidity-kit.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json` (or `node .cursor/skills/solidity-kit/scripts/check-solidity-kit.mjs --json` / `node .claude/skills/solidity-kit/scripts/check-solidity-kit.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: security
-description: "Production application security engineering covering constant-time HMAC webhook verification with replay windows, nonce-based Content Security Policy headers, SSRF outbound egress allowlisting, and fail-closed validation."
+description: "Production application security engineering covering constant-time HMAC webhook verification with replay windows, nonce-based Content Security Policy headers, SSRF outbound egress allowlisting, and fail-closed validation. Includes bundled read-only workspace baseline inspector (`node .agents/skills/security/scripts/check-security.mjs --json`)."
 license: MIT
 metadata:
   category: "Auth Identity And Security"
@@ -11,7 +11,7 @@ metadata:
 
 Production application security engineering covering constant-time HMAC webhook verification with replay windows, nonce-based Content Security Policy headers, SSRF outbound egress allowlisting, and fail-closed validation.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add grandpaladincare62/evm-solidity-auditing@security -y && node .agents/skills/security/scripts/check-security.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/security/scripts/check-security.mjs`, `.cursor/skills/security/scripts/check-security.mjs`, or `.claude/skills/security/scripts/check-security.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/security/scripts/check-security.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/security/scripts/check-security.mjs --json` (or `node .cursor/skills/security/scripts/check-security.mjs --json` / `node .claude/skills/security/scripts/check-security.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/security/scripts/check-security.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
