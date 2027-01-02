@@ -4,7 +4,7 @@ description: "Production marketing engineering patterns for first-party server-s
 license: MIT
 metadata:
   category: "Growth SEO & Marketing"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Marketing

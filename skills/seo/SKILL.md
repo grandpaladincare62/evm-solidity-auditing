@@ -4,7 +4,7 @@ description: "Production technical SEO engineering kit generating XSS-safe Schem
 license: MIT
 metadata:
   category: "Technical SEO & Structured Data"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # SEO Kit

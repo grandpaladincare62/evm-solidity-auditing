@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-marketing.mjs --json",
+    "prepare": "node scripts/check-marketing.mjs --json",
     "check": "node scripts/check-marketing.mjs --json",
     "check:strict": "node scripts/check-marketing.mjs --strict",
-    "check:schema": "node scripts/check-marketing.mjs --schema"
+    "check:schema": "node scripts/check-marketing.mjs --schema",
+    "test": "node scripts/check-marketing.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

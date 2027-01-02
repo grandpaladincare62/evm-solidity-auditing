@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (solidity, solidity-kit, web3, seo, copywriting).",
+  "description": "Production AI coding agent skills and workspace verification rules (analytics, astro, copywriting, crypto, defi).",
   "scripts": {
-    "check": "node skills/solidity/scripts/check-solidity.mjs --json",
-    "check:strict": "node skills/solidity/scripts/check-solidity.mjs --strict",
-    "test": "node skills/solidity/scripts/check-solidity.mjs --json"
+    "postinstall": "node skills/analytics/scripts/check-analytics.mjs --json",
+    "prepare": "node skills/analytics/scripts/check-analytics.mjs --json",
+    "check": "node skills/analytics/scripts/check-analytics.mjs --json",
+    "check:strict": "node skills/analytics/scripts/check-analytics.mjs --strict",
+    "test": "node skills/analytics/scripts/check-analytics.mjs --json"
   }
 }

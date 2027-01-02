@@ -4,7 +4,7 @@ description: "Production growth engineering patterns covering deterministic SHA-
 license: MIT
 metadata:
   category: "Growth SEO & Marketing"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Growth
