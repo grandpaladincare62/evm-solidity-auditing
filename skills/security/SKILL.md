@@ -123,27 +123,27 @@ export function assertSafeOutboundUrl(
 
 ## Security Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Security modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Security architectural gates (`nonceCspAndStrictTransportHeaders`, `timestampSkewAndTimingSafeWebhookHmac`, `ssrfHttpsAndAllowlistedHostGuard`, `noUnsafeEvalOrUnsafeInlineScriptCspHygiene`) before modifying files:
+When implementing, refactoring, or auditing Security modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Security architectural gates (`nonceCspAndStrictTransportHeaders`, `timestampSkewAndTimingSafeWebhookHmac`, `ssrfHttpsAndAllowlistedHostGuard`, `noUnsafeEvalOrUnsafeInlineScriptCspHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/security/scripts/check-security.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/security` or `.claude/skills/security`, run the corresponding `scripts/check-security.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/security`, `.claude/skills/security`, `.windsurf/skills/security`, or `skills/security`, replace `.agents/skills/security` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`securityHardeningTsConfigReady`, `targetFilesFound`, `nonceCspAndStrictTransportHeaders`, `timestampSkewAndTimingSafeWebhookHmac`, `ssrfHttpsAndAllowlistedHostGuard`, `noUnsafeEvalOrUnsafeInlineScriptCspHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`securityHardeningTsConfigReady`, `targetFilesFound`, `nonceCspAndStrictTransportHeaders`, `timestampSkewAndTimingSafeWebhookHmac`, `ssrfHttpsAndAllowlistedHostGuard`, `noUnsafeEvalOrUnsafeInlineScriptCspHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `securityHardeningTsConfigReady`, `targetFilesFound`, `nonceCspAndStrictTransportHeaders`, `timestampSkewAndTimingSafeWebhookHmac`, `ssrfHttpsAndAllowlistedHostGuard`, or `noUnsafeEvalOrUnsafeInlineScriptCspHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Security manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Audit trust boundaries, incoming webhook/auth parsers, HTTP security headers, and outbound network egress call sites before implementing new endpoints. Run `node .agents/skills/security/scripts/check-security.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/security/scripts/check-security.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Audit trust boundaries, incoming webhook/auth parsers, HTTP security headers, and outbound network egress call sites before implementing new endpoints.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/security/scripts/check-security.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/security/scripts/check-security.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

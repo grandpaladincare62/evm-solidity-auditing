@@ -125,27 +125,27 @@ contract EscrowMilestoneSettlement {
 
 ## Solidity Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Solidity modules, use the bundled read-only workspace inspector to inspect `foundry.toml`, `remappings.txt`, `hardhat.config.ts`, target `*.sol` files, and Solidity architectural gates (`pinnedPragmaAndForkSafeDomainSeparator`, `secp256k1HalfMalleabilityAndNonceGuard`, `pullPaymentCeiWithdraw`, `noFloatingPragmaOrTransfer2300GasHygiene`) before modifying files:
+When implementing, refactoring, or auditing Solidity modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `foundry.toml`, `remappings.txt`, `hardhat.config.ts`, target `*.sol` files, and Solidity architectural gates (`pinnedPragmaAndForkSafeDomainSeparator`, `secp256k1HalfMalleabilityAndNonceGuard`, `pullPaymentCeiWithdraw`, `noFloatingPragmaOrTransfer2300GasHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/solidity/scripts/check-solidity.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/solidity` or `.claude/skills/solidity`, run the corresponding `scripts/check-solidity.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/solidity`, `.claude/skills/solidity`, `.windsurf/skills/solidity`, or `skills/solidity`, replace `.agents/skills/solidity` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`foundrySolidityConfigReady`, `targetFilesFound`, `pinnedPragmaAndForkSafeDomainSeparator`, `secp256k1HalfMalleabilityAndNonceGuard`, `pullPaymentCeiWithdraw`, `noFloatingPragmaOrTransfer2300GasHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`foundrySolidityConfigReady`, `targetFilesFound`, `pinnedPragmaAndForkSafeDomainSeparator`, `secp256k1HalfMalleabilityAndNonceGuard`, `pullPaymentCeiWithdraw`, `noFloatingPragmaOrTransfer2300GasHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `foundrySolidityConfigReady`, `targetFilesFound`, `pinnedPragmaAndForkSafeDomainSeparator`, `secp256k1HalfMalleabilityAndNonceGuard`, `pullPaymentCeiWithdraw`, or `noFloatingPragmaOrTransfer2300GasHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Solidity manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Audit contract pragma pinning, storage layout, signature replay boundaries, and Checks-Effects-Interactions ordering before editing Solidity code. Run `node .agents/skills/solidity/scripts/check-solidity.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/solidity/scripts/check-solidity.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Audit contract pragma pinning, storage layout, signature replay boundaries, and Checks-Effects-Interactions ordering before editing Solidity code.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/solidity/scripts/check-solidity.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/solidity/scripts/check-solidity.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

@@ -120,27 +120,27 @@ contract TreasuryEscrowVault is Ownable2Step, ReentrancyGuardTransient {
 
 ## Solidity Kit Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Solidity Kit modules, use the bundled read-only workspace inspector to inspect `foundry.toml`, `remappings.txt`, `hardhat.config.ts`, target `*.sol` files, and Solidity Kit architectural gates (`pinnedPragmaSafeErc20Ownable2StepTransientGuard`, `strictCeiStateUpdateBeforeSafeTransfer`, `customErrorsAndIndexedDealEvents`, `noUncheckedIerc20TransferInSolidityKitHygiene`) before modifying files:
+When implementing, refactoring, or auditing Solidity Kit modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `foundry.toml`, `remappings.txt`, `hardhat.config.ts`, target `*.sol` files, and Solidity Kit architectural gates (`pinnedPragmaSafeErc20Ownable2StepTransientGuard`, `strictCeiStateUpdateBeforeSafeTransfer`, `customErrorsAndIndexedDealEvents`, `noUncheckedIerc20TransferInSolidityKitHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/solidity-kit` or `.claude/skills/solidity-kit`, run the corresponding `scripts/check-solidity-kit.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/solidity-kit`, `.claude/skills/solidity-kit`, `.windsurf/skills/solidity-kit`, or `skills/solidity-kit`, replace `.agents/skills/solidity-kit` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`foundryOpenZeppelinConfigReady`, `targetFilesFound`, `pinnedPragmaSafeErc20Ownable2StepTransientGuard`, `strictCeiStateUpdateBeforeSafeTransfer`, `customErrorsAndIndexedDealEvents`, `noUncheckedIerc20TransferInSolidityKitHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`foundryOpenZeppelinConfigReady`, `targetFilesFound`, `pinnedPragmaSafeErc20Ownable2StepTransientGuard`, `strictCeiStateUpdateBeforeSafeTransfer`, `customErrorsAndIndexedDealEvents`, `noUncheckedIerc20TransferInSolidityKitHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `foundryOpenZeppelinConfigReady`, `targetFilesFound`, `pinnedPragmaSafeErc20Ownable2StepTransientGuard`, `strictCeiStateUpdateBeforeSafeTransfer`, `customErrorsAndIndexedDealEvents`, or `noUncheckedIerc20TransferInSolidityKitHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Solidity Kit manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Audit pragma pinning, storage layout packing, Checks-Effects-Interactions ordering, and ERC-20 transfer guards before modifying Solidity contracts. Run `node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Audit pragma pinning, storage layout packing, Checks-Effects-Interactions ordering, and ERC-20 transfer guards before modifying Solidity contracts.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
