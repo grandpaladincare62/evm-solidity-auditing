@@ -1,6 +1,6 @@
 ---
 name: solidity
-description: "Production Solidity 0.8.28 smart-contract engineering enforcing Checks-Effects-Interactions, EIP-712 chain-bound signatures with monotonic nonces, pull-over-push ETH payouts, and Foundry fuzz/invariant verification (run `node .agents/skills/solidity/scripts/check-solidity.mjs --json` first to inspect workspace baseline)"
+description: "Production Solidity 0.8.28 smart-contract engineering enforcing Checks-Effects-Interactions, EIP-712 chain-bound signatures with monotonic nonces, pull-over-push ETH payouts, and Foundry fuzz/invariant verification."
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
@@ -11,15 +11,19 @@ metadata:
 
 Production Solidity 0.8.28 smart-contract engineering enforcing Checks-Effects-Interactions, EIP-712 chain-bound signatures with monotonic nonces, pull-over-push ETH payouts, and Foundry fuzz/invariant verification.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-solidity.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add grandpaladincare62/evm-solidity-auditing@solidity -y && node .agents/skills/solidity/scripts/check-solidity.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/solidity/scripts/check-solidity.mjs`, `.cursor/skills/solidity/scripts/check-solidity.mjs`, or `.claude/skills/solidity/scripts/check-solidity.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/solidity/scripts/check-solidity.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/solidity/scripts/check-solidity.mjs --json` or `node .cursor/skills/solidity/scripts/check-solidity.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-solidity.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

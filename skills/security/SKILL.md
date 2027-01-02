@@ -1,6 +1,6 @@
 ---
 name: security
-description: "Production application security engineering covering constant-time HMAC webhook verification with replay windows, nonce-based Content Security Policy headers, SSRF outbound egress allowlisting, and fail-closed validation (run `node .agents/skills/security/scripts/check-security.mjs --json` first to inspect workspace baseline)"
+description: "Production application security engineering covering constant-time HMAC webhook verification with replay windows, nonce-based Content Security Policy headers, SSRF outbound egress allowlisting, and fail-closed validation."
 license: MIT
 metadata:
   category: "Auth Identity And Security"
@@ -11,15 +11,19 @@ metadata:
 
 Production application security engineering covering constant-time HMAC webhook verification with replay windows, nonce-based Content Security Policy headers, SSRF outbound egress allowlisting, and fail-closed validation.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-security.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add grandpaladincare62/evm-solidity-auditing@security -y && node .agents/skills/security/scripts/check-security.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/security/scripts/check-security.mjs`, `.cursor/skills/security/scripts/check-security.mjs`, or `.claude/skills/security/scripts/check-security.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/security/scripts/check-security.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/security/scripts/check-security.mjs --json` or `node .cursor/skills/security/scripts/check-security.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-security.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
