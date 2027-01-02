@@ -4,22 +4,22 @@ description: "Production EVM smart contract engineering kit targeting Solidity `
 license: MIT
 metadata:
   category: "Smart Contracts & EVM Security"
-  version: "2.4.1"
+  version: "2.4.4"
 ---
 
 # Solidity Kit
 
 Production EVM smart contract engineering kit targeting Solidity `0.8.28` with `SafeERC20`, EIP-1153 `ReentrancyGuardTransient`, `Ownable2Step`, strict Checks-Effects-Interactions, and custom errors.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-solidity-kit.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add grandpaladincare62/evm-solidity-auditing@solidity-kit -y && node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json
+node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json` (or `node .cursor/skills/solidity-kit/scripts/check-solidity-kit.mjs --json` / `node .claude/skills/solidity-kit/scripts/check-solidity-kit.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/solidity-kit`, `~/.claude/skills/solidity-kit`, `.cursor/skills/solidity-kit/scripts/check-solidity-kit.mjs`, or `.claude/skills/solidity-kit/scripts/check-solidity-kit.mjs`, execute `node "<skill-folder-path>/scripts/check-solidity-kit.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/solidity-kit/scripts/check-solidity-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 

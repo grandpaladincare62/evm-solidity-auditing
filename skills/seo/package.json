@@ -8,8 +8,5 @@
     "check": "node scripts/check-seo.mjs --json",
     "check:strict": "node scripts/check-seo.mjs --strict",
     "check:schema": "node scripts/check-seo.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }

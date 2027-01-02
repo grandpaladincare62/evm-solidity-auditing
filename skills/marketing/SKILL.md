@@ -11,15 +11,15 @@ metadata:
 
 Production marketing engineering patterns for first-party server-side conversion attribution, canonical UTM governance, browser/server event_id deduplication, and consent-gated PII hashing.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Inspect the current workspace baseline from your project root using the bundled read-only diagnostic script:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-marketing.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/marketing/scripts/check-marketing.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/marketing/scripts/check-marketing.mjs --json` (or `node .cursor/skills/marketing/scripts/check-marketing.mjs --json` / `node .claude/skills/marketing/scripts/check-marketing.mjs --json`, or resolve `scripts/check-marketing.mjs` relative to this `SKILL.md` folder when installed globally) from the workspace root first to inspect active manifests, compiler settings, and project structure before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/marketing/scripts/check-marketing.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/marketing`, `~/.claude/skills/marketing`, `.cursor/skills/marketing/scripts/check-marketing.mjs`, or `.claude/skills/marketing/scripts/check-marketing.mjs`, execute `node "<skill-folder-path>/scripts/check-marketing.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/marketing/scripts/check-marketing.mjs --strict` to verify all baseline gates pass before finalizing.
 

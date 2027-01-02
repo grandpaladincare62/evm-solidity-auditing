@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // check-solidity-kit.mjs — Bespoke workspace & architecture diagnostic inspector for `solidity-kit` (Solidity Kit)
 // Stack: Solidity 0.8.28 / SafeERC20, ReentrancyGuardTransient, Ownable2Step & CEI Escrow
-// Repository Baseline Suite: grandpaladincare62/evm-solidity-auditing (edition d52f138722c6)
+// Repository Baseline Suite: grandpaladincare62/seo-copywriting-growth-skills (edition f67fa6da0462)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "solidity-kit";
 const SKILL_TITLE = "Solidity Kit";
 const STACK_LABEL = "Solidity 0.8.28 / SafeERC20, ReentrancyGuardTransient, Ownable2Step & CEI Escrow";
 const SCRIPT_NAME = "check-solidity-kit.mjs";
-const REPO_BASELINE_SUITE = "grandpaladincare62/evm-solidity-auditing#solidity-kit@d52f138722c6";
+const REPO_BASELINE_SUITE = "grandpaladincare62/seo-copywriting-growth-skills#solidity-kit@f67fa6da0462";
 const REFERENCE_TARGET_FILE = "contracts/TreasuryEscrowVault.sol";
 const MAX_READ_BYTES = 256 * 1024;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', '.venv', 'venv', 'dist', 'build', '.next']);
@@ -26,14 +25,28 @@ const CUSTOM_ERRORS_AND_INDEXED_DEAL_EVENTS_RE = /\berror\s+UnauthorizedCaller\s
 const NO_UNCHECKED_IERC20_TRANSFER_IN_SOLIDITY_KIT_HYGIENE_ANTI_RE = /pragma\s+solidity\s*[\^><~]|\bsettlementToken\.transfer\s*\(/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {

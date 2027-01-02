@@ -8,8 +8,5 @@
     "check": "node scripts/check-solidity-kit.mjs --json",
     "check:strict": "node scripts/check-solidity-kit.mjs --strict",
     "check:schema": "node scripts/check-solidity-kit.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }

@@ -8,8 +8,5 @@
     "check": "node scripts/check-landing-page.mjs --json",
     "check:strict": "node scripts/check-landing-page.mjs --strict",
     "check:schema": "node scripts/check-landing-page.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }
